@@ -1,0 +1,30 @@
+<section class="band dark hero"><div><h1>Baukalkulation, die mit der Leistung beginnt</h1>
+<p>Du gibst an, wie viele Leute arbeiten und was sie am Tag schaffen. Motaro rechnet daraus Stunden, Kosten und Einheitspreis und schreibt das Angebot als GAEB-Datei oder PDF.</p>
+<p class="go"><a class="button" href="#rechnen">Selbst rechnen</a><a class="second" href="hilfe/">Zur Hilfe</a></p></div>
+<img src="bilder/kalkulation.webp" srcset="bilder/kalkulation-klein.webp 1440w, bilder/kalkulation.webp 2880w" sizes="(max-width:900px) 760px, 62vw" width="1440" height="860" alt="Motaro mit einem Leitungsgraben: links das Leistungsverzeichnis, in der Mitte Unterpositionen mit Leistung und Kosten, rechts der Einheitspreis"></section>
+
+<section class="band calc" id="rechnen"><div><h2>So entsteht ein Preis</h2>
+<p>Ändere die Zahlen. Es ist derselbe Rechenweg wie in Motaro, hier für die Lohnkosten eines Arbeitsschritts.</p></div>
+<form id="calc"><label>Menge<span><input id="c-menge" inputmode="decimal" value="100"> m</span></label><label>Leistung<span><input id="c-leistung" inputmode="decimal" value="80"> m am Tag</span></label><label>Personen<span><input id="c-personen" inputmode="decimal" value="2"></span></label><label>Mittellohn<span><input id="c-lohn" inputmode="decimal" value="50"> € je Stunde</span></label></form>
+<ol class="path" aria-live="polite"><li><span>Dauer bei 8 h am Tag</span><b id="r-dauer">10 h</b></li><li><span>Lohnstunden</span><b id="r-stunden">20 h</b></li><li><span>Lohnkosten</span><b id="r-kosten">1.000,00 €</b></li><li><span>Lohn je Meter</span><b id="r-ep">10,00 €</b></li></ol></section>
+
+<section class="band steps" id="funktionen"><h2>Vom Leistungsverzeichnis zum Angebot</h2><ol>
+<li><h3>Einlesen</h3><p>GAEB-Dateien von X81 bis X86 und D81 bis D86, mit Langtexten und Zeichnungen. Projekte aus BRZ und bpsbau kommen samt Kalkulation.</p></li>
+<li><h3>Kalkulieren</h3><p>Arbeitsschritte mit Lohn, Gerät, Material und Fremdleistung. Kostenzeilen und ganze Positionen holst du aus früheren Projekten.</p></li>
+<li><h3>Prüfen</h3><p>Motaro zeigt, wo noch etwas fehlt, welche Positionen am teuersten sind und wer freigeben muss.</p></li>
+<li><h3>Anbieten</h3><p>Die Preise kommen in die Originaldatei des Auftraggebers. Dazu Anschreiben als PDF und die Formblätter der Vergabestelle.</p></li></ol></section>
+
+<section class="band price"><div><h2>Preis durchspielen, ohne etwas kaputt zu machen</h2>
+<p>Trage einen Zielpreis ein. Motaro senkt zuerst den Gewinn, dann die Geschäftskosten, und zeigt, was dabei übrig bleibt. Die Kalkulation ändert sich erst, wenn du die Variante übernimmst.</p>
+<p><a href="hilfe/preisbildung/">So funktioniert die Preisbildung</a></p></div>
+<img src="bilder/preisbildung.webp" width="1440" height="830" loading="lazy" alt="Preisbildung mit Zielpreis 55.000 €: Kalkulation und Variante nebeneinander"></section>
+
+<section class="band more"><h2>Gemacht für Betriebe mit mehreren Firmen und mehreren Kalkulatoren</h2><dl>
+<div><dt>Gemeinsam arbeiten</dt><dd>Mehrere kalkulieren gleichzeitig am selben Projekt und sehen, wer wo ist.</dd></div>
+<div><dt>Jede Firma mit eigenen Werten</dt><dd>Mittellöhne, Gerätekosten, Zuschläge und Briefkopf je Mandant, der Ablauf ist überall gleich.</dd></div>
+<div><dt>Geführt oder frei</dt><dd>Acht Schritte für alle, die selten kalkulieren. Alles auf einen Blick für die anderen.</dd></div>
+<div><dt>Daten im eigenen Haus</dt><dd>Motaro läuft auf deinem PC oder auf einem Server in eurem Netz und sichert jeden Tag.</dd></div>
+<div><dt>Unterlagen mit KI prüfen</dt><dd>Auf Wunsch sucht ein KI-Dienst Widersprüche in den Ausschreibungsunterlagen. Deine Preise bleiben in Motaro.</dd></div>
+<div><dt>Noch im Probebetrieb</dt><dd>Kalkulation und Angebot funktionieren. Aufmaß und Abrechnung sind als Nächstes geplant.</dd></div></dl></section>
+
+<section class="band dark question"><h2>Eine Frage zur Bedienung?</h2><form class="ask" action="hilfe/"><label for="question">Wobei hängst du gerade?</label><div><input id="question" name="frage" maxlength="600" autocomplete="off" placeholder="Zum Beispiel: Wie kopiere ich Kostenzeilen?"><button>Antwort finden</button></div></form></section>

@@ -1,0 +1,16 @@
+{
+  // The AI help. The key is a secret and never stands here: npx wrangler secret put ANTHROPIC_API_KEY
+  "name": "motaro-hilfe",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "vars": {
+    "SITE": "https://achrista.github.io/motaro-web",
+    "ORIGINS": "https://achrista.github.io",
+    "MODEL": "claude-opus-5-6",
+    "DAILY_LIMIT": "150"
+  },
+  // Per visitor and minute. Counted per Cloudflare location, so only a first barrier. DAILY_LIMIT is the hard one.
+  "ratelimits": [{ "name": "PER_VISITOR", "namespace_id": "4711", "simple": { "limit": 6, "period": 60 } }],
+  "durable_objects": { "bindings": [{ "name": "COUNTER", "class_name": "Counter" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Counter"] }]
+}
