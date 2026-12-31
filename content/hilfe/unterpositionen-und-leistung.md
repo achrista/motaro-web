@@ -2,6 +2,7 @@
 title: Unterpositionen und Leistung eingeben
 group: Kalkulieren
 place: estimate
+part: subitems
 words: Leistungswert, Stunden, Dauer, Personen, Kolonne, am Tag, je Stunde, Arbeitsschritt, Aushub, einmalige Kosten, Aufwandswert
 ---
 Eine Unterposition ist ein Arbeitsschritt. Ein Leitungsgraben besteht zum Beispiel aus Oberfläche öffnen, Aushub, Rohr verlegen und Verfüllen.

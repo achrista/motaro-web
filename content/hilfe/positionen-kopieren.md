@@ -2,6 +2,7 @@
 title: Positionen und Titel kopieren
 group: Kalkulieren
 place: estimate
+part: boq
 words: duplizieren, anderes Projekt, übernehmen, ganze Titel, LV kopieren, gleiche Kalkulation, exportieren
 ---
 | Du willst | So geht es |

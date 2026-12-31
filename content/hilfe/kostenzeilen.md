@@ -2,6 +2,7 @@
 title: Kostenzeilen hinzufügen und ändern
 group: Kalkulieren
 place: estimate
+part: subitems
 words: Lohn, Material, Gerät, Bagger, Nachunternehmer, Kostenart, Diesel, Preis ändern, nur hier, Bemerkung, Notiz, neue Zeile
 ---
 ## Hinzufügen

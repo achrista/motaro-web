@@ -2,6 +2,7 @@
 title: DB1, DB2 und DB3
 group: Preis
 place: pricing
+part: summary
 words: Deckungsbeitrag, DB, Marge, Ergebnis, negativ, Übersicht, Formblatt 221
 ---
 Rechts in der Kachel wählst du bei **Zusammengefasst als**, wie die Summe aufgeteilt wird. Die Deckungsbeiträge zeigen, was nach Abzug der Kosten übrig bleibt:

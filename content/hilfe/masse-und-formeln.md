@@ -2,6 +2,7 @@
 title: Mit Maßen und Formeln rechnen
 group: Kalkulieren
 place: estimate
+part: subitems
 words: Formel, Breite, Tiefe, Volumen, m³, gleich, rechnen, Variable, runden, wenn, Umrechnung
 ---
 In jedes Zahlenfeld kannst du eine Formel schreiben. Sie beginnt mit **=**.

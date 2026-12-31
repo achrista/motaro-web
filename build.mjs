@@ -15,14 +15,15 @@ const articles = readdirSync('content/hilfe').map(f => {
 const bySlug = Object.fromEntries(articles.map(a => [a.slug, a]));
 
 // The part of Markdown the help uses: headings, lists, tables, quotes, pictures, bold, code and links to other articles as [[slug]]
+let app = false; // the same text for the help inside Motaro: without pictures, links open there
 const inline = s => esc(s).replace(/`(.+?)`/g, '<code>$1</code>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[\[(.+?)\]\]/g, (_, x) => {
-  if (!bySlug[x]) throw Error('unknown article ' + x); return `<a href="../${x}/">${esc(bySlug[x].title)}</a>`;
+  if (!bySlug[x]) throw Error('unknown article ' + x); return `<a href="${app ? `#" data-help="${x}` : `../${x}/`}">${esc(bySlug[x].title)}</a>`;
 });
 const id = s => s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const markdown = text => text.split(/\n{2,}/).map(b => {
   const l = b.split('\n'), items = re => l.map(x => `<li>${inline(x.replace(re, ''))}</li>`).join('');
   let m; if (m = b.match(/^## (.+)/)) return `<h2 id="${id(m[1])}">${inline(m[1])}</h2>`;
-  if (m = b.match(/^!\[(.*)\]\((.+)\)$/)) return `<figure><a href="../../bilder/${m[2]}"><img src="../../bilder/${m[2]}" alt="${esc(m[1])}" loading="lazy" width="1440" height="860"></a><figcaption>${esc(m[1])}. Beispiel mit erfundenen Zahlen.</figcaption></figure>`;
+  if (m = b.match(/^!\[(.*)\]\((.+)\)$/)) return app ? '' : `<figure><a href="../../bilder/${m[2]}"><img src="../../bilder/${m[2]}" alt="${esc(m[1])}" loading="lazy" width="1440" height="860"></a><figcaption>${esc(m[1])}. Beispiel mit erfundenen Zahlen.</figcaption></figure>`;
   if (/^\d+\. /.test(b)) return `<ol>${items(/^\d+\. /)}</ol>`; if (/^- /.test(b)) return `<ul>${items(/^- /)}</ul>`;
   if (/^> /.test(b)) return `<blockquote>${inline(b.replace(/^> /gm, ''))}</blockquote>`;
   if (/^\|/.test(b)) { const row = (x, t) => '<tr>' + x.slice(1, -1).split('|').map(c => `<${t}>${inline(c.trim())}</${t}>`).join('') + '</tr>'; return `<div class="scroll"><table><thead>${row(l[0], 'th')}</thead><tbody>${l.slice(2).map(x => row(x, 'td')).join('')}</tbody></table></div>`; }
@@ -63,6 +64,7 @@ for (const a of articles) page({
 <section class="band question soft"><h2>Nicht das Richtige?</h2>${ask('../../')}</section>`
 });
 for (const p of ['impressum', 'datenschutz']) { let t = readFileSync(`content/${p}.html`, 'utf8'); if (!site.ai) t = t.replace(/<!--AI-->[\s\S]*<!--\/AI-->/, ''); page({ path: p + '/', title: (p === 'impressum' ? 'Impressum' : 'Datenschutz') + ' · Motaro', desc: 'Rechtliche Angaben zu dieser Webseite.', body: `<article class="band legal">${t}</article>`, index: false }); }
-writeFileSync(out + 'hilfe/hilfe.json', JSON.stringify(articles.map(({ slug, title, group, place, words, text }) => ({ slug, title, group, place, words, text: plain(text) }))));
+app = true;
+writeFileSync(out + 'hilfe/hilfe.json', JSON.stringify(articles.map(({ slug, title, group, place, part = '', words, text }) => ({ slug, title, group, place, part, words, text: plain(text), html: markdown(text) }))));
 writeFileSync(out + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', 'hilfe/', ...articles.map(a => `hilfe/${a.slug}/`)].map(p => `<url><loc>${site.url}/${p}</loc></url>`).join('')}</urlset>`);
 console.log(articles.length + ' articles built');

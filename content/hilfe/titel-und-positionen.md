@@ -2,6 +2,7 @@
 title: Titel und Positionen anlegen, ändern, löschen
 group: Kalkulieren
 place: estimate
+part: boq
 words: hinzufügen, neue Position, Menge ändern, Bedarfsposition, Eventualposition, Alternativposition, optional, Nummern, OZ, Langtext, Kurztext, umbenennen
 ---
 ## Anlegen
