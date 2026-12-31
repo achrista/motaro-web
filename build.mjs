@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync, cpSync } f
 const site = JSON.parse(readFileSync('site.json', 'utf8')), out = 'docs/';
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const groups = ['Einstieg', 'Kalkulieren', 'Preis', 'Angebot', 'Projekte', 'Betrieb'];
-const order = ['erste-kalkulation', 'ansichten', 'begriffe', 'titel-und-positionen', 'unterpositionen-und-leistung', 'kostenzeilen', 'kostenzeilen-uebernehmen', 'positionen-kopieren', 'masse-und-formeln', 'ekt-kosten', 'mehrverbrauch-und-auslastung', 'termine-und-kalender', 'zuschlaege', 'umlagen-und-bgk', 'preisbildung', 'deckungsbeitraege', 'mengenvergleich', 'luecken-und-pruefen', 'freigabe', 'angebot-pdf', 'gaeb-schreiben', 'formblaetter', 'listen', 'lv-einlesen', 'projekte-und-varianten', 'ekt-katalog', 'unterlagen-mit-ki', 'anmeldung', 'gemeinsam-arbeiten', 'benutzer-und-rechte', 'sicherung'];
+const order = ['erste-kalkulation', 'hilfe-benutzen', 'ansichten', 'begriffe', 'titel-und-positionen', 'unterpositionen-und-leistung', 'kostenzeilen', 'kostenzeilen-uebernehmen', 'positionen-kopieren', 'masse-und-formeln', 'ekt-kosten', 'mehrverbrauch-und-auslastung', 'termine-und-kalender', 'zuschlaege', 'umlagen-und-bgk', 'preisbildung', 'deckungsbeitraege', 'mengenvergleich', 'luecken-und-pruefen', 'freigabe', 'angebot-pdf', 'gaeb-schreiben', 'formblaetter', 'listen', 'lv-einlesen', 'projekte-und-varianten', 'ekt-katalog', 'unterlagen-mit-ki', 'anmeldung', 'gemeinsam-arbeiten', 'benutzer-und-rechte', 'sicherung'];
 
 const articles = readdirSync('content/hilfe').map(f => {
   const [, head, text] = readFileSync('content/hilfe/' + f, 'utf8').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/), a = { slug: f.slice(0, -3), text: text.trim() };
@@ -65,6 +65,6 @@ for (const a of articles) page({
 });
 for (const p of ['impressum', 'datenschutz']) { let t = readFileSync(`content/${p}.html`, 'utf8'); if (!site.ai) t = t.replace(/<!--AI-->[\s\S]*<!--\/AI-->/, ''); page({ path: p + '/', title: (p === 'impressum' ? 'Impressum' : 'Datenschutz') + ' · Motaro', desc: 'Rechtliche Angaben zu dieser Webseite.', body: `<article class="band legal">${t}</article>`, index: false }); }
 app = true;
-writeFileSync(out + 'hilfe/hilfe.json', JSON.stringify(articles.map(({ slug, title, group, place, part = '', words, text }) => ({ slug, title, group, place, part, words, text: plain(text), html: markdown(text) }))));
+writeFileSync(out + 'hilfe/hilfe.json', JSON.stringify(articles.map(({ slug, title, group, place = '', part = '', words, text }) => ({ slug, title, group, place, part, words, text: plain(text), html: markdown(text) }))));
 writeFileSync(out + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', 'hilfe/', ...articles.map(a => `hilfe/${a.slug}/`)].map(p => `<url><loc>${site.url}/${p}</loc></url>`).join('')}</urlset>`);
 console.log(articles.length + ' articles built');
