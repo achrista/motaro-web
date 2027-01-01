@@ -23,3 +23,7 @@ Klicke wieder auf **+ Auftragskalkulation**. Motaro schlägt als Ausgangspunkt d
 - Der Status steht fest. Darunter siehst du, ob noch etwas fehlt.
 - Den Monat änderst du unter **Umbenennen**.
 - **Kopieren** macht daraus wieder eine gewöhnliche Kalkulation.
+
+## Mit dem Auftrag vergleichen
+
+Unter **Abrechnung** siehst du Erlös, Kosten und Deckungsbeiträge neben denen des Auftrags. Dort übernimmst du auch beauftragte Nachträge.
