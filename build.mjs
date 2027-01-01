@@ -49,7 +49,10 @@ const ask = (up, more = '') => `<form class="ask" id="ask" role="search"><label 
 <div id="answer" aria-live="polite" hidden></div>`;
 const askScript = up => `<script type="module">import{help}from'${up}hilfe.js';help(${JSON.stringify({ up, ai: site.ai })})</script>`;
 
+// GitHub writes the custom domain into docs/CNAME, a rebuild must not lose it.
+let domain = null; try { domain = readFileSync(out + 'CNAME'); } catch { /* no custom domain */ }
 rmSync(out, { recursive: true, force: true }); mkdirSync(out, { recursive: true });
+if (domain) writeFileSync(out + 'CNAME', domain);
 cpSync('static', out, { recursive: true }); cpSync('content/bilder', out + 'bilder', { recursive: true }); writeFileSync(out + '.nojekyll', '');
 page({ path: '', title: 'Motaro: Baukalkulation für den Tiefbau', desc: 'Motaro kalkuliert aus Leistung, Personen und Geräten. LV als GAEB-Datei einlesen, Preis durchspielen, prüfen und Angebot schreiben.', cls: 'home', body: readFileSync('content/start.html', 'utf8'), script: '<script type="module" src="rechnen.js"></script>' });
 page({
