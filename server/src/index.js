@@ -35,7 +35,7 @@ const system = articles => [{
   text: RULES + '\n\nDie Artikel der Hilfe:\n\n' + articles.map(a => `<artikel kennung="${a.slug}" bereich="${a.place ?? ''}">\n# ${a.title}\n${a.text}\n</artikel>`).join('\n\n')
 }];
 // Where in Motaro the question was asked. The names are those of its addresses, anything else is ignored.
-const PLACES = { projects: 'Projekte', documents: 'Unterlagen', estimate: 'Kalkulation', prices: 'EKT-Kosten', assumptions: 'Annahmen', markups: 'Zuschläge', allocations: 'Umlagen', pricing: 'Preisbildung', quantities: 'Mengenvergleich', check: 'Prüfen', catalog: 'EKT-Katalog', contacts: 'Kontakte', settings: 'Einstellungen' };
+const PLACES = { projects: 'Projekte', documents: 'Unterlagen', estimate: 'Kalkulation', prices: 'EKT-Kosten', assumptions: 'Annahmen', markups: 'Zuschläge', allocations: 'Umlagen', pricing: 'Preisbildung', quantities: 'Mengenvergleich', check: 'Prüfen', billing: 'Abrechnung', catalog: 'EKT-Katalog', contacts: 'Kontakte', settings: 'Einstellungen' };
 
 /** The conversation for Claude, or null if the request is not in order. */
 export function messages(body) {
