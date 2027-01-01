@@ -3,15 +3,15 @@ title: Kostenzeilen aus anderen Positionen übernehmen
 group: Kalkulieren
 place: estimate
 part: subitems
-words: kopieren, einfügen, übernehmen, Vorlage, Stamm-LV, wo ist der Knopf, wiederverwenden, markieren
+words: kopieren, einfügen, übernehmen, Vorlage, Stamm-LV, Stammkalkulation, wo ist der Knopf, wiederverwenden, markieren
 ---
-Du kannst Kostenzeilen aus derselben Kalkulation, aus einer anderen oder aus einem Stamm-LV übernehmen. Es gibt zwei Wege.
+Du kannst Kostenzeilen aus derselben Kalkulation, aus einer anderen oder aus einer Stammkalkulation übernehmen. Es gibt zwei Wege.
 
 ## Weg 1: Auswählen und übernehmen
 
 1. Öffne links die Position, die die Kostenzeilen bekommen soll.
 2. Klicke in der Mitte oben, neben **Duplizieren**, auf **Kostenzeilen übernehmen**.
-3. Wähle links **Diese Kalkulation**, eine andere oder ein Stamm-LV.
+3. Wähle links **Diese Kalkulation**, eine andere oder eine Stammkalkulation.
 4. Kreuze eine ganze Position an. Oder klicke sie an und kreuze nur einzelne Kostenzeilen oder Unterpositionen an.
 5. Wähle bei **Einfügen in**, wohin sie kommen, und klicke auf **Übernehmen**.
 
