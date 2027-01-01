@@ -16,6 +16,7 @@ Jede Kalkulation und jede Variante hat einen Status. Du siehst ihn unter **Proje
 | Auftrag | von Hand oder mit dem Anlegen des Auftrags unter **Abrechnung** |
 | Nicht erhalten | von Hand, wenn jemand anderes den Auftrag bekommen hat |
 | Nicht angeboten | von Hand, wenn ihr bewusst kein Angebot abgebt |
+| Auftragskalkulation, Nachkalkulation | mit dem Anlegen aus einem Auftrag, siehe [[auftragskalkulation]] |
 
 Ein Angebot ohne Freigabe sperrt Motaro nicht. Bei der Kalkulation steht dann **ohne Freigabe**.
 
