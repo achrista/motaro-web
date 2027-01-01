@@ -8,7 +8,7 @@ Unter **Kontakte** stehen die Unternehmen und Ansprechpartner eures Mandanten. D
 
 - **Neues Unternehmen** legt einen Auftraggeber an, **Neuer Kontakt** eine Person dazu.
 - Die Suche findet Namen, Orte und Personen.
-- Im Angebot klickst du auf **Aus Kontakten wählen**. Das Angebot speichert die Anschrift als Kopie und bleibt so, wenn sich der Kontakt später ändert.
+- Im Angebot klickst du auf **Aus Kontakten wählen**, wählst das Unternehmen, bei Bedarf den Ansprechpartner und dann **Übernehmen**. Das Angebot speichert die Anschrift als Kopie und bleibt so, wenn sich der Kontakt später ändert.
 
 ### Aus einer Datei
 
