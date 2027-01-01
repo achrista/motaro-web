@@ -62,7 +62,7 @@ page({
 });
 for (const a of articles) page({
   path: `hilfe/${a.slug}/`, title: a.title + ' · Motaro Hilfe', desc: plain(a.text).replace(/\s+/g, ' ').slice(0, 150), cls: 'help', script: askScript('../../'),
-  body: `<div class="band article"><article><p class="crumb"><a href="../">Hilfe</a> / ${a.group}</p><h1>${esc(a.title)}</h1>${markdown(a.text)}</article>
+  body: `<div class="band article"><article><p class="crumb"><a href="../">Hilfe</a> / ${a.group}</p><h1>${esc(a.title).replace('Ausschreibungsunterlagen', 'Ausschreibungs&shy;unterlagen')}</h1>${markdown(a.text)}</article>
 <aside><h2>${a.group}</h2><ul>${articles.filter(x => x.group === a.group).map(x => `<li><a href="../${x.slug}/"${x === a ? ' aria-current="page"' : ''}>${esc(x.title)}</a></li>`).join('')}</ul></aside></div>
 <section class="band question soft"><h2>Nicht das Richtige?</h2>${ask('../../')}</section>`
 });
