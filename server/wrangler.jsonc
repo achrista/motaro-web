@@ -4,8 +4,8 @@
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
   "vars": {
-    "SITE": "https://achrista.github.io/motaro-web",
-    "ORIGINS": "https://achrista.github.io",
+    "SITE": "https://motaro-software.de",
+    "ORIGINS": "https://motaro-software.de",
     "MODEL": "claude-opus-5-6",
     "DAILY_LIMIT": "150"
   },

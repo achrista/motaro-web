@@ -1,5 +1,5 @@
 // Runs the worker locally against a stand-in for the Anthropic API and for the web site. Costs nothing and needs no key. Usage: npm test
-import { createServer } from 'node:http'; import { spawn } from 'node:child_process'; import { readFileSync } from 'node:fs'; import assert from 'node:assert/strict';
+import { createServer } from 'node:http'; import { spawn } from 'node:child_process'; import { readFileSync, mkdtempSync } from 'node:fs'; import { tmpdir } from 'node:os'; import assert from 'node:assert/strict';
 const seen = []; let mode = 'ok';
 const fake = createServer((q, r) => {
   if (q.url.endsWith('/hilfe/hilfe.json')) return r.end(readFileSync(new URL('../../docs/hilfe/hilfe.json', import.meta.url)));
@@ -13,7 +13,7 @@ const fake = createServer((q, r) => {
     send('content_block_stop', { index: 0 }); send('message_delta', { delta: { stop_reason: mode === 'long' ? 'max_tokens' : 'end_turn' }, usage: { output_tokens: 30 } }); send('message_stop', {}); r.end();
   });
 }).listen(8791);
-const worker = spawn('npx', ['wrangler', 'dev', '--port', '8790', '--var', 'SITE:http://127.0.0.1:8791', '--var', 'ANTHROPIC_BASE_URL:http://127.0.0.1:8791', '--var', 'ANTHROPIC_API_KEY:test', '--var', 'ORIGINS:http://127.0.0.1:8792', '--var', 'DAILY_LIMIT:5'], { cwd: new URL('..', import.meta.url), env: { ...process.env, WRANGLER_SEND_METRICS: 'false', CI: '1' }, detached: true });
+const worker = spawn('npx', ['wrangler', 'dev', '--port', '8790', '--persist-to', mkdtempSync(tmpdir() + '/motaro-'), '--var', 'SITE:http://127.0.0.1:8791', '--var', 'ANTHROPIC_BASE_URL:http://127.0.0.1:8791', '--var', 'ANTHROPIC_API_KEY:test', '--var', 'ORIGINS:http://127.0.0.1:8792', '--var', 'DAILY_LIMIT:5'], { cwd: new URL('..', import.meta.url), env: { ...process.env, WRANGLER_SEND_METRICS: 'false', CI: '1' }, detached: true });
 let log = ''; worker.stdout.on('data', d => log += d); worker.stderr.on('data', d => log += d);
 const stop = code => { try { process.kill(-worker.pid); } catch { } fake.close(); process.exit(code); };
 const ask = (body, more = {}) => fetch('http://127.0.0.1:8790', { method: 'POST', headers: { Origin: 'http://127.0.0.1:8792', 'Content-Type': 'application/json', ...more }, body: JSON.stringify(body) });
