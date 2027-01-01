@@ -11,7 +11,7 @@ Nach dem Zuschlag planst du in der Auftragskalkulation, mit welchen Kosten und S
 3. Wähle als Status **Auftragskalkulation** oder **Nachkalkulation**.
 4. Wähle bei der Auftragskalkulation den Stand, also den Monat, und klicke auf **Anlegen**.
 
-Gibt es unter **Abrechnung** einen Auftrag, übernimmt die erste Auftragskalkulation die Mengen aus dem Auftrag. Aufmaße und Rechnungen übernimmt Motaro nicht.
+Gibt es unter **Abrechnung** einen Auftrag, übernimmt die erste Auftragskalkulation die Mengen aus dem Auftrag. Aufmaße und Rechnungen übernimmt Motaro nicht. Deine **Massenberechnung** kommt mit. Du führst sie unter **Mengen** weiter und übernimmst geänderte Mengen von dort ins LV.
 
 ## Jeden Monat eine neue
 
